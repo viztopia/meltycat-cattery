@@ -1,0 +1,18 @@
+{
+ "name": {
+  "en": "Christmas Orange",
+  "zh-CN": "圣诞小橘"
+ },
+ "line": {
+  "en": "This year's present is me. Don't unwrap.",
+  "zh-CN": "今年的礼物是我自己，别拆。"
+ },
+ "tags": [
+  {
+   "en": "Orange",
+   "zh-CN": "橘猫"
+  }
+ ],
+ "licence": "CC-BY-4.0",
+ "date": "2026-12-07"
+}

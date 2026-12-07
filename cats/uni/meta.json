@@ -1,0 +1,18 @@
+{
+ "name": {
+  "en": "Uni",
+  "zh-CN": "海胆（Uni）"
+ },
+ "line": {
+  "en": "MeltyCat's first cat. Melts now and then.",
+  "zh-CN": "MeltyCat 的第一只猫，偶尔会融化。"
+ },
+ "tags": [
+  {
+   "en": "Tuxedo",
+   "zh-CN": "奶牛猫"
+  }
+ ],
+ "licence": "CC-BY-4.0",
+ "date": "2026-11-26"
+}

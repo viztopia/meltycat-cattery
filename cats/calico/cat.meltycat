@@ -1,0 +1,88 @@
+{
+ "format": "meltycat-skin",
+ "formatVersion": 1,
+ "name": "Calico",
+ "author": "MeltyCat",
+ "body": "shorthair",
+ "palette": {
+  "coat": "#F6F2EA",
+  "outline": "#7A6A5C90",
+  "iris": "#C9A64A",
+  "pupil": "#2B2320",
+  "whisker": "#A3968CC0",
+  "crease": "#9C8B7EB0",
+  "tail": "#E58A3A"
+ },
+ "marks": [
+  {
+   "part": "head",
+   "space": "head",
+   "color": "#2B2726",
+   "depth": 13,
+   "path": "M -40 -50 C -20 -52 -6 -40 -4 -24 C -3 -12 -8 -2 -18 2 C -28 6 -38 2 -44 -6 C -48 -20 -50 -40 -40 -50 Z"
+  },
+  {
+   "part": "head",
+   "space": "head",
+   "color": "#E58A3A",
+   "depth": 13,
+   "path": "M 4 -48 C 20 -50 40 -46 44 -30 C 46 -18 40 -8 30 -6 C 22 -4 14 -10 10 -18 C 6 -26 2 -40 4 -48 Z"
+  },
+  {
+   "part": "head",
+   "space": "ear",
+   "side": "left",
+   "color": "#E7A9A0",
+   "path": "M -22 -35 C -20 -37 -17 -31 -12 -24 C -16 -25 -20 -20 -22 -20 C -22.8 -24 -22.5 -32 -22 -35 Z"
+  },
+  {
+   "part": "head",
+   "space": "ear",
+   "side": "right",
+   "color": "#E7A9A0",
+   "path": "M 29 -33 C 33 -34 30 -25 28.5 -20 C 25 -21 22 -25 19 -23 C 22 -29 26 -31 29 -33 Z"
+  },
+  {
+   "part": "body",
+   "space": "body",
+   "color": "#E58A3A",
+   "path": "M 70 30 C 95 24 120 30 135 44 C 140 58 128 70 110 66 C 98 64 86 60 76 56 C 66 50 62 38 70 30 Z",
+   "braced": "M 70 7 C 95 10.7 120 26.5 135 44 C 140 58 128 69.9 110 63.6 C 98 59.5 86 52 76 44.1 C 66 33.3 62 15 70 7 Z"
+  },
+  {
+   "part": "body",
+   "space": "body",
+   "color": "#2B2726",
+   "path": "M 140 70 C 160 60 180 80 178 105 C 176 125 150 130 140 118 C 132 104 128 84 140 70 Z"
+  },
+  {
+   "part": "nearPaw",
+   "space": "foot",
+   "color": "#E58A3A",
+   "path": "M -18 -32 C -6 -34 8 -34 18 -30 L 18 -18 C 6 -20 -6 -20 -18 -18 Z"
+  }
+ ],
+ "tailBands": [
+  {
+   "span": [
+    4,
+    9
+   ],
+   "color": "#2B2726"
+  },
+  {
+   "span": [
+    14,
+    18
+   ],
+   "color": "#F6F2EA"
+  },
+  {
+   "span": [
+    21,
+    24
+   ],
+   "color": "#2B2726"
+  }
+ ]
+}

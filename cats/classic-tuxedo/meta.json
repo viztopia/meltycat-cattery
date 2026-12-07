@@ -1,0 +1,18 @@
+{
+ "name": {
+  "en": "Tuxedo",
+  "zh-CN": "奶牛猫"
+ },
+ "line": {
+  "en": "Sees everything in black and white. Will not hear reason.",
+  "zh-CN": "黑白分明，就是不讲道理。"
+ },
+ "tags": [
+  {
+   "en": "Tuxedo",
+   "zh-CN": "奶牛猫"
+  }
+ ],
+ "licence": "CC-BY-4.0",
+ "date": "2026-11-26"
+}

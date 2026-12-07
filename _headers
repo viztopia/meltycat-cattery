@@ -1,0 +1,6 @@
+/*
+  Access-Control-Allow-Origin: *
+/index.json
+  Cache-Control: public, max-age=300
+/cats/*
+  Cache-Control: public, max-age=3600

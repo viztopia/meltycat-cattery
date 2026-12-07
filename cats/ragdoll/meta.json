@@ -1,0 +1,18 @@
+{
+ "name": {
+  "en": "Ragdoll",
+  "zh-CN": "布偶猫"
+ },
+ "line": {
+  "en": "Goes limp the moment you pick it up.",
+  "zh-CN": "一被抱起来就软掉。"
+ },
+ "tags": [
+  {
+   "en": "Ragdoll",
+   "zh-CN": "布偶猫"
+  }
+ ],
+ "licence": "CC-BY-4.0",
+ "date": "2026-11-26"
+}

@@ -1,0 +1,18 @@
+{
+ "name": {
+  "en": "Little Gentleman",
+  "zh-CN": "小绅士"
+ },
+ "line": {
+  "en": "Checks the mirror three times before going out.",
+  "zh-CN": "出门前要照三次镜子。"
+ },
+ "tags": [
+  {
+   "en": "Tuxedo",
+   "zh-CN": "奶牛猫"
+  }
+ ],
+ "licence": "CC-BY-4.0",
+ "date": "2026-12-07"
+}

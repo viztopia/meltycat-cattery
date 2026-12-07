@@ -1,0 +1,18 @@
+{
+ "name": {
+  "en": "Marshmallow",
+  "zh-CN": "棉花糖"
+ },
+ "line": {
+  "en": "Light enough to blow away. Please hold on.",
+  "zh-CN": "轻到会被风吹走，请按住。"
+ },
+ "tags": [
+  {
+   "en": "Ragdoll",
+   "zh-CN": "布偶猫"
+  }
+ ],
+ "licence": "CC-BY-4.0",
+ "date": "2026-12-07"
+}

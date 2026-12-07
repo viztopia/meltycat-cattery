@@ -1,0 +1,18 @@
+{
+ "name": {
+  "en": "Orange Tabby",
+  "zh-CN": "橘虎斑"
+ },
+ "line": {
+  "en": "Nine in ten orange cats are chubby. This one is on a diet.",
+  "zh-CN": "十只橘猫九只胖，还有一只在减肥。"
+ },
+ "tags": [
+  {
+   "en": "Orange",
+   "zh-CN": "橘猫"
+  }
+ ],
+ "licence": "CC-BY-4.0",
+ "date": "2026-11-26"
+}

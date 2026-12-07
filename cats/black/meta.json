@@ -1,0 +1,18 @@
+{
+ "name": {
+  "en": "Black",
+  "zh-CN": "黑猫"
+ },
+ "line": {
+  "en": "Turn off the light and you can't find it. It can still see you.",
+  "zh-CN": "关了灯就找不到它，但它一直在看你。"
+ },
+ "tags": [
+  {
+   "en": "Black cat",
+   "zh-CN": "黑猫"
+  }
+ ],
+ "licence": "CC-BY-4.0",
+ "date": "2026-11-26"
+}
