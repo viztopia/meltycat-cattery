@@ -1,0 +1,58 @@
+name: Share a cat · 投稿一只猫
+description: Put your cat in the gallery on meltycat.app/skins. 把你的猫放进 meltycat.app/skins 的猫列表。
+title: "Cat: "
+labels: ["cat-submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        On [meltycat.app/skins](https://meltycat.app/skins/), press **Copy text** for your cat, then paste it below. A maintainer checks it and adds it to the gallery.
+        在 [meltycat.app/zh/skins](https://meltycat.app/zh/skins/) 上点 **复制文本**，把猫贴到下面。维护者检查后会把它放进猫列表。
+  - type: input
+    id: name
+    attributes:
+      label: Name · 名字
+      description: Up to 40 characters. 最多 40 个字。
+    validations:
+      required: true
+  - type: input
+    id: line
+    attributes:
+      label: One line about your cat · 一句话介绍
+      description: Up to 80 characters, in English, Chinese, or both. 最多 80 个字，中文、英文或两种都写。
+    validations:
+      required: true
+  - type: input
+    id: tags
+    attributes:
+      label: Tags · 标签
+      description: Up to 5, separated by commas, for example "orange, sleepy". 最多 5 个，用逗号分开，比如「橘猫, 爱睡觉」。
+  - type: dropdown
+    id: licence
+    attributes:
+      label: Licence · 协议
+      description: |
+        **CC BY 4.0** (default): anyone may use, share and change your cat, as long as they credit you. **CC0**: no credit needed. **CC BY-NC 4.0**: credit you, and not for commercial use.
+        **CC BY 4.0**（默认）：别人可以使用、转发、修改你的猫，但要署上你的名字。**CC0**：不用署名。**CC BY-NC 4.0**：要署名，并且不能商用。
+      options:
+        - CC BY 4.0
+        - CC0
+        - CC BY-NC 4.0
+      default: 0
+    validations:
+      required: true
+  - type: textarea
+    id: skin
+    attributes:
+      label: The cat · 猫
+      description: Paste the text from Copy text, or the contents of your .meltycat file. 粘贴「复制文本」得到的内容，或者 .meltycat 文件里的内容。
+      render: json
+    validations:
+      required: true
+  - type: checkboxes
+    id: share
+    attributes:
+      label: Sharing · 分享
+      options:
+        - label: I'm happy for this cat to be listed publicly under the licence above. 我同意这只猫按上面的协议公开展示。
+          required: true
