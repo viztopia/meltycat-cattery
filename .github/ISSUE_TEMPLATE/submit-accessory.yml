@@ -1,0 +1,65 @@
+name: Share an accessory · 投稿一件配饰
+description: Put your accessory on meltycat.app/skins for anyone's cat to wear. 把你的配饰放到 meltycat.app/skins，谁家的猫都能穿。
+title: "Accessory: "
+labels: ["accessory-submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        On [meltycat.app/skins](https://meltycat.app/skins/), while editing a cat that wears it, open **Share → Your accessory** and press **Copy it**; or paste the text of your accessory's .json file. A maintainer checks it and adds it.
+        在 [meltycat.app/zh/skins](https://meltycat.app/zh/skins/) 编辑一只戴着它的猫，点 **投稿 → 你的配饰 → 复制这件**，贴到下面；也可以直接贴配饰 .json 文件里的文字。维护者检查后会把它放进来。
+  - type: input
+    id: name
+    attributes:
+      label: Name · 名字
+      description: Up to 40 characters. 最多 40 个字。
+    validations:
+      required: true
+  - type: input
+    id: author
+    attributes:
+      label: Made by · 作者
+      description: The name to credit, up to 40 characters. 署名，最多 40 个字。
+    validations:
+      required: true
+  - type: input
+    id: line
+    attributes:
+      label: One line about it · 一句话介绍
+      description: Up to 80 characters, in English, Chinese, or both. 最多 80 个字，中文、英文或两种都写。
+    validations:
+      required: true
+  - type: input
+    id: tags
+    attributes:
+      label: Tags · 标签
+      description: Up to 5, separated by commas, for example "hat, halloween". 最多 5 个，用逗号分开，比如「帽子, 万圣节」。
+  - type: dropdown
+    id: licence
+    attributes:
+      label: Licence · 协议
+      description: |
+        **CC BY 4.0** (default): anyone may use, share and change it, as long as they credit you. **CC0**: no credit needed. **CC BY-NC 4.0**: credit you, and not for commercial use.
+        **CC BY 4.0**（默认）：别人可以使用、转发、修改，但要署上你的名字。**CC0**：不用署名。**CC BY-NC 4.0**：要署名，并且不能商用。
+      options:
+        - CC BY 4.0
+        - CC0
+        - CC BY-NC 4.0
+      default: 0
+    validations:
+      required: true
+  - type: textarea
+    id: item
+    attributes:
+      label: The accessory · 配饰
+      description: Paste the text from Copy my accessory. 粘贴「复制我的配饰」得到的内容。
+      render: json
+    validations:
+      required: true
+  - type: checkboxes
+    id: share
+    attributes:
+      label: Sharing · 分享
+      options:
+        - label: I made this (or may share it) and I'm happy for it to be listed publicly under the licence above. 这件是我做的（或者我有权分享），我同意它按上面的协议公开展示。
+          required: true
