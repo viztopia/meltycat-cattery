@@ -1,13 +1,13 @@
 name: Share an accessory · 投稿一件配饰
-description: Put your accessory in the wardrobe on meltycat.app/skins. 把你的配饰放进 meltycat.app/skins 的衣柜。
+description: Put your accessory on meltycat.app/skins for anyone's cat to wear. 把你的配饰放到 meltycat.app/skins，谁家的猫都能穿。
 title: "Accessory: "
 labels: ["accessory-submission"]
 body:
   - type: markdown
     attributes:
       value: |
-        On [meltycat.app/skins](https://meltycat.app/skins/), open **Share it with everyone → Your accessory**, press **Copy my accessory**, then paste it below. A maintainer checks it and adds it to the wardrobe.
-        在 [meltycat.app/zh/skins](https://meltycat.app/zh/skins/) 上打开 **投稿给大家看 → 你的配饰**，点 **复制我的配饰**，贴到下面。维护者检查后会把它放进衣柜。
+        On [meltycat.app/skins](https://meltycat.app/skins/), while editing a cat that wears it, open **Share → Your accessory** and press **Copy it**; or paste the text of your accessory's .json file. A maintainer checks it and adds it.
+        在 [meltycat.app/zh/skins](https://meltycat.app/zh/skins/) 编辑一只戴着它的猫，点 **投稿 → 你的配饰 → 复制这件**，贴到下面；也可以直接贴配饰 .json 文件里的文字。维护者检查后会把它放进来。
   - type: input
     id: name
     attributes:
