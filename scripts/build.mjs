@@ -158,7 +158,8 @@ export function build(root, out, parseSkin, wardrobe) {
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
   try {
-    const [parseSkin, wardrobe] = await Promise.all([loadParser(), loadWardrobe()]);
+    // The wardrobe code is only needed once there are accessories to check.
+    const [parseSkin, wardrobe] = await Promise.all([loadParser(), fs.existsSync(path.join(root, 'accessories')) ? loadWardrobe() : null]);
     const {cats, accessories} = build(root, path.join(root, 'dist'), parseSkin, wardrobe);
     console.log(`${cats.length} cats, ${accessories.length} accessories → dist/index.json`);
   } catch (e) {
