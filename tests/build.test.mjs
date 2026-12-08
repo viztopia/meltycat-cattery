@@ -185,3 +185,27 @@ test('a repo without accessories builds an empty list', () => {
   build(root, path.join(root, 'dist'), parseSkin, wardrobe);
   assert.deepEqual(JSON.parse(fs.readFileSync(path.join(root, 'dist', 'index.json'), 'utf8')).accessories, []);
 });
+
+test('from names a built-in item or an accessory here, and is listed', () => {
+  const {accessories, errors} = collect(shop({
+    'green-santa': {'item.json': item({from: 'santa'}), 'meta.json': itemMeta()},
+    'witch-hat': {'item.json': item({roles: {main: '#000000'}}), 'meta.json': itemMeta()},
+    'witch-hat-blue': {'item.json': item({from: 'witch-hat', roles: {main: '#2244AA'}}), 'meta.json': itemMeta()}}), parseSkin, wardrobe);
+  assert.deepEqual(errors, []);
+  assert.equal(accessories.find(a => a.id === 'green-santa').from, 'santa');
+  assert.equal(accessories.find(a => a.id === 'witch-hat-blue').from, 'witch-hat');
+  assert.ok(!('from' in accessories.find(a => a.id === 'witch-hat')));
+  assert.match(shopErrors({a: {'item.json': item({from: 'nowhere'}), 'meta.json': itemMeta()}})[0], /from: no item/);
+  assert.match(shopErrors({a: {'item.json': item({from: 'a'}), 'meta.json': itemMeta()}})[0], /from/);
+});
+
+test('a changed accessory keeps its source licence or a stricter one', () => {
+  const pair = (source, derived) => shopErrors({
+    src: {'item.json': item({roles: {main: '#000000'}}), 'meta.json': itemMeta({licence: source})},
+    copy: {'item.json': item({from: 'src'}), 'meta.json': itemMeta({licence: derived})}});
+  assert.deepEqual(pair('CC-BY-4.0', 'CC-BY-4.0'), []);
+  assert.deepEqual(pair('CC-BY-4.0', 'CC-BY-NC-4.0'), []);
+  assert.deepEqual(pair('CC0-1.0', 'CC-BY-4.0'), []);
+  assert.match(pair('CC-BY-4.0', 'CC0-1.0')[0], /licence/);
+  assert.match(pair('CC-BY-NC-4.0', 'CC-BY-4.0')[0], /licence/);
+});

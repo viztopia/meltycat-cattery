@@ -93,10 +93,23 @@ function collectAccessories(root, parseSkin, wardrobe) {
     if (metaProblems.length === 0 && !meta.name && !given) metaProblems.push('name: in meta.json or item.json');
     if (metaProblems.length) { errors.push(...metaProblems.map(p => `${at}/meta.json: ${p}`)); continue; }
 
-    accessories.push({id, name: meta.name ?? given, author: meta.author, slot: item.slot, line: meta.line,
+    accessories.push({id, name: meta.name ?? given, ...(item.from && {from: item.from}), author: meta.author, slot: item.slot, line: meta.line,
       ...(meta.tags && {tags: meta.tags}), licence: meta.licence, date: meta.date, file: `accessories/${id}.json`});
   }
-  return {accessories, errors};
+  // `from` names what an accessory was changed from: a built-in item, or another accessory here, whose licence it
+  // keeps or makes stricter (CC0 → CC BY → CC BY-NC).
+  const STRICT = {'CC0-1.0': 0, 'CC-BY-4.0': 1, 'CC-BY-NC-4.0': 2};
+  const kept = accessories.filter(a => {
+    if (!a.from) return true;
+    const at = `accessories/${a.id}/item.json: from`;
+    if (a.from === a.id) { errors.push(`${at}: not itself`); return false; }
+    if (wardrobe.ITEMS.some(i => i.id === a.from)) return true;
+    const source = accessories.find(b => b.id === a.from);
+    if (!source) { errors.push(`${at}: no item "${a.from}" in the built-in wardrobe or accessories/`); return false; }
+    if (STRICT[a.licence] < STRICT[source.licence]) { errors.push(`accessories/${a.id}/meta.json: licence: changed from ${a.from} (${source.licence}), so ${source.licence} or stricter`); return false; }
+    return true;
+  });
+  return {accessories: kept, errors};
 }
 
 export function collect(root, parseSkin, wardrobe) {

@@ -84,6 +84,10 @@ accessories/witch-hat/
 - `meta.json` is as for a cat, plus **author** (up to 40 characters), since an accessory carries no author of its own. **name** may also come from `item.json`.
 - `item.json` is checked with the Skins page's own wardrobe code: a `slot` (head, face, neck, back or tail), 1 to 3 colour `roles`, 1 to 40 `shapes`. The format is in [the accessory guide](https://meltycat.app/skins/accessory-guide.md).
 - The folder name can't be one of the built-in items' (`santa`, `beret`, …). An exact copy of an accessory already here is turned away.
+- **from:** an accessory changed from another one says so in `item.json`, as `"from": "<id>"`: a built-in item or an accessory here. Skins fills it in when you copy or download something from the wardrobe, and keeps it when you pass a file on. It is how the original maker is credited, and a changed accessory keeps the original's licence or a stricter one (CC0 → CC BY → CC BY-NC). Leave it out for something new.
+  **from**：从别的配饰改出来的，要在 `item.json` 里写 `"from": "<id>"`，指向内置单品或这里已有的配饰。在皮肤页面复制或下载时会自动填上，文件传给别人也会一直带着。原作者靠它署名；改编版的协议要和原作一样或者更严（CC0 → CC BY → CC BY-NC）。全新的就不写。
+- Changes travel with the accessory: colours, size, place and tilt as tuned on Skins. A recolour can be a fine new accessory, but it has to be more than a copy; that's for the maintainer to judge.
+  调整会跟着配饰走：在皮肤页面调的颜色、大小、位置、角度都会带上。换个颜色也可以是一件新配饰，但不能只是照搬；这由维护者判断。
 - A cat wears up to eight accessories. A cat that comes with its own accessories keeps them as part of the cat; they aren't split into the wardrobe.
 
 ## Which licence · 选哪个协议
