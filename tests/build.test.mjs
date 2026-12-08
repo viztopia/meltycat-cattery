@@ -3,10 +3,10 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import {loadParser, collect, build} from '../scripts/build.mjs';
+import {loadParser, loadWardrobe, collect, build} from '../scripts/build.mjs';
 
-let parseSkin;
-before(async () => { parseSkin = await loadParser(); });
+let parseSkin, wardrobe;
+before(async () => { [parseSkin, wardrobe] = await Promise.all([loadParser(), loadWardrobe()]); });
 
 const skin = (extra = {}) => JSON.stringify({
   format: 'meltycat-skin', formatVersion: 1, name: 'Test', author: 'someone', body: 'shorthair',
@@ -16,6 +16,7 @@ const meta = (extra = {}) => JSON.stringify({line: {en: 'A test cat.', 'zh-CN': 
 
 function repo(cats) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'cattery-'));
+  fs.mkdirSync(path.join(root, 'cats'));
   for (const [id, files] of Object.entries(cats)) {
     fs.mkdirSync(path.join(root, 'cats', id), {recursive: true});
     for (const [name, text] of Object.entries(files)) fs.writeFileSync(path.join(root, 'cats', id, name), text);
@@ -75,11 +76,16 @@ test('bad names and tags are reported', () => {
   assert.match(errorsOf({a: {'cat.meltycat': skin(), 'meta.json': meta({tags: ['a', 'b', 'c', 'd', 'e', 'f']})}})[0], /tags/);
 });
 
-test('an outfit in the skin is listed by slot and checked for shape', () => {
+test('an outfit in the skin is listed by item and checked for shape, in the older form keyed by slot too', () => {
   const outfit = {head: {item: 'santa'}, 'face-1': {item: 'glasses', colors: {frame: '#C9A24A'}}};
   const {cats, errors} = collect(repo({a: {'cat.meltycat': skin({outfit}), 'meta.json': meta()}}), parseSkin);
   assert.deepEqual(errors, []);
-  assert.deepEqual(cats[0].outfit, ['head', 'face-1']);
+  assert.deepEqual(cats[0].outfit, ['santa', 'glasses']);
+  const list = collect(repo({a: {'cat.meltycat': skin({outfit: [{item: 'bow-tie'}, {item: 'my-hat', size: 1.2}]}), 'meta.json': meta()}}), parseSkin);
+  assert.deepEqual(list.errors, []);
+  assert.deepEqual(list.cats[0].outfit, ['bow-tie', 'my-hat']);
+  assert.match(errorsOf({a: {'cat.meltycat': skin({outfit: Array(9).fill({item: 'santa'})}), 'meta.json': meta()}})[0], /outfit/);
+  assert.match(errorsOf({a: {'cat.meltycat': skin({outfit: ['santa']}), 'meta.json': meta()}})[0], /outfit/);
   assert.match(errorsOf({a: {'cat.meltycat': skin({outfit: {hat: {item: 'santa'}}}), 'meta.json': meta()}})[0], /outfit/);
   assert.match(errorsOf({a: {'cat.meltycat': skin({outfit: {head: 'santa'}}), 'meta.json': meta()}})[0], /outfit/);
 });
@@ -107,4 +113,75 @@ test('build refuses to write anything when a cat fails', () => {
   const root = repo({a: {'cat.meltycat': skin(), 'meta.json': meta({licence: 'GPL'})}});
   assert.throws(() => build(root, path.join(root, 'dist'), parseSkin), /licence/);
   assert.ok(!fs.existsSync(path.join(root, 'dist')));
+});
+
+// Accessories: accessories/<id>/item.json, checked with meltycat.app's wardrobe, and meta.json.
+const item = (extra = {}) => JSON.stringify({slot: 'head', roles: {main: '#6A3FA0'}, anchor: [6, -24], tilt: true,
+  shapes: [{c: 'main', d: 'M -16 -24 L 28 -24 L 8 -52 Z'}], ...extra});
+const itemMeta = (extra = {}) => JSON.stringify({name: {en: 'Witch hat', 'zh-CN': '巫师帽'}, author: 'someone',
+  line: 'A pointy hat.', licence: 'CC-BY-4.0', date: '2026-12-02', ...extra});
+function shop(accessories, cats = {}) {
+  const root = repo(cats);
+  for (const [id, files] of Object.entries(accessories)) {
+    fs.mkdirSync(path.join(root, 'accessories', id), {recursive: true});
+    for (const [name, text] of Object.entries(files)) fs.writeFileSync(path.join(root, 'accessories', id, name), text);
+  }
+  return root;
+}
+const shopErrors = accessories => collect(shop(accessories), parseSkin, wardrobe).errors;
+
+test('a good accessory passes and lands in the index', () => {
+  const {accessories, errors} = collect(shop({'witch-hat': {'item.json': item(), 'meta.json': itemMeta()}}), parseSkin, wardrobe);
+  assert.deepEqual(errors, []);
+  assert.deepEqual(accessories, [{id: 'witch-hat', name: {en: 'Witch hat', 'zh-CN': '巫师帽'}, author: 'someone', slot: 'head',
+    line: 'A pointy hat.', licence: 'CC-BY-4.0', date: '2026-12-02', file: 'accessories/witch-hat.json'}]);
+});
+
+test('an item the wardrobe rejects is reported with its folder', () => {
+  assert.match(shopErrors({a: {'item.json': item({slot: 'ear'}), 'meta.json': itemMeta()}})[0], /^accessories\/a\/item\.json: slot/);
+  assert.match(shopErrors({a: {'item.json': item({shapes: Array(41).fill({c: 'main', d: 'M 0 0 L 1 1 Z'})}), 'meta.json': itemMeta()}})[0], /shapes/);
+  assert.match(shopErrors({a: {'item.json': '{', 'meta.json': itemMeta()}})[0], /item\.json/);
+});
+
+test('an accessory may not take a built-in name', () => {
+  assert.match(shopErrors({santa: {'item.json': item(), 'meta.json': itemMeta()}})[0], /built-in/);
+});
+
+test('an accessory needs an author and a name; the item name stands in for a missing meta name', () => {
+  assert.match(shopErrors({a: {'item.json': item(), 'meta.json': itemMeta({author: undefined})}})[0], /author/);
+  assert.match(shopErrors({a: {'item.json': item(), 'meta.json': itemMeta({name: undefined})}})[0], /name/);
+  const {accessories, errors} = collect(shop({a: {'item.json': item({name: 'Hat'}), 'meta.json': itemMeta({name: undefined})}}), parseSkin, wardrobe);
+  assert.deepEqual(errors, []);
+  assert.equal(accessories[0].name, 'Hat');
+  assert.match(shopErrors({a: {'item.json': item(), 'meta.json': itemMeta({price: 1})}})[0], /price: unknown/);
+  assert.match(shopErrors({a: {'item.json': item(), 'meta.json': itemMeta({licence: 'GPL'})}})[0], /licence/);
+});
+
+test('an accessory folder holds item.json and meta.json only', () => {
+  assert.match(shopErrors({a: {'item.json': item()}})[0], /meta\.json: missing/);
+  assert.match(shopErrors({a: {'item.json': item(), 'meta.json': itemMeta(), 'hat.png': ''}})[0], /hat\.png: not allowed/);
+  assert.match(shopErrors({'Bad_Name': {'item.json': item(), 'meta.json': itemMeta()}})[0], /folder name/);
+});
+
+test('the same item twice is a duplicate', () => {
+  assert.match(shopErrors({a: {'item.json': item(), 'meta.json': itemMeta()}, b: {'item.json': item(), 'meta.json': itemMeta()}})[0], /accessories\/b.*same as accessories\/a/);
+});
+
+test('build writes the accessories and lists them newest first', () => {
+  const root = shop({
+    old: {'item.json': item(), 'meta.json': itemMeta({date: '2026-11-01'})},
+    young: {'item.json': item({slot: 'face'}), 'meta.json': itemMeta({date: '2026-12-01'})}},
+    {cat: {'cat.meltycat': skin(), 'meta.json': meta()}});
+  const out = path.join(root, 'dist');
+  build(root, out, parseSkin, wardrobe);
+  const index = JSON.parse(fs.readFileSync(path.join(out, 'index.json'), 'utf8'));
+  assert.deepEqual(index.accessories.map(a => a.id), ['young', 'old']);
+  assert.ok(fs.existsSync(path.join(out, 'accessories', 'old.json')));
+  assert.equal(index.cats.length, 1);
+});
+
+test('a repo without accessories builds an empty list', () => {
+  const root = repo({cat: {'cat.meltycat': skin(), 'meta.json': meta()}});
+  build(root, path.join(root, 'dist'), parseSkin, wardrobe);
+  assert.deepEqual(JSON.parse(fs.readFileSync(path.join(root, 'dist', 'index.json'), 'utf8')).accessories, []);
 });

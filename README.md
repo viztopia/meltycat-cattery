@@ -1,8 +1,8 @@
 # MeltyCat Cattery
 
-Cats people made for [MeltyCat](https://meltycat.app). They show up on [Skins](https://meltycat.app/skins/), and anyone can download them into the app.
+Cats and accessories people made for [MeltyCat](https://meltycat.app). They show up on [Skins](https://meltycat.app/skins/): anyone can take a cat home into the app, and dress any cat from the wardrobe.
 
-人们给 MeltyCat 做的猫。它们会出现在 [皮肤](https://meltycat.app/zh/skins/) 页面上，谁都可以领回自己的 MeltyCat。
+人们给 MeltyCat 做的猫和配饰。它们会出现在 [皮肤](https://meltycat.app/zh/skins/) 页面上：谁都可以把猫领回自己的 MeltyCat，也可以从衣柜里挑配饰给任何一只猫穿。
 
 ## Share your cat · 投稿
 
@@ -52,6 +52,40 @@ A check runs on every pull request with the same code meltycat.app uses to draw 
 
 To check locally: `node --test tests/build.test.mjs && node scripts/build.mjs` (Node 22).
 
+## Share an accessory · 投稿配饰
+
+Make one on [Skins](https://meltycat.app/skins/): **Draw with AI → An accessory** gives you a guide for your AI, and its reply goes straight on your cat. Then share it the same three ways as a cat.
+在 [皮肤](https://meltycat.app/zh/skins/) 页面上做一件：**请 AI 帮你画 → 一件配饰** 会给你一份给 AI 的指南，AI 的回答直接穿到你的猫身上。然后用和猫一样的三种方式投稿。
+
+1. **The form:** on Skins, **Share it with everyone → Your accessory → Copy my accessory**, then fill in [this form](https://github.com/viztopia/meltycat-cattery/issues/new?template=submit-accessory.yml).
+   **表单**：在皮肤页面 **投稿给大家看 → 你的配饰 → 复制我的配饰**，再填 [这个表单](https://github.com/viztopia/meltycat-cattery/issues/new?template=submit-accessory.yml)。
+2. **Your coding agent:** the same dialog has a prompt with your accessory in it.
+   **你的编程 Agent**：同一个窗口里有带着你配饰的提示词。
+3. **A pull request by hand**, adding one folder under `accessories/`:
+   **自己开 PR**，在 `accessories/` 下加一个文件夹：
+
+```
+accessories/witch-hat/
+  item.json   the accessory, as copied from Skins
+  meta.json   the rest
+```
+
+```json
+{
+ "name": {"en": "Witch hat", "zh-CN": "巫师帽"},
+ "author": "your name",
+ "line": "A pointy hat for October.",
+ "tags": ["hat"],
+ "licence": "CC-BY-4.0",
+ "date": "2026-12-07"
+}
+```
+
+- `meta.json` is as for a cat, plus **author** (up to 40 characters), since an accessory carries no author of its own. **name** may also come from `item.json`.
+- `item.json` is checked with the Skins page's own wardrobe code: a `slot` (head, face, neck, back or tail), 1 to 3 colour `roles`, 1 to 40 `shapes`. The format is in [the accessory guide](https://meltycat.app/skins/accessory-guide.md).
+- The folder name can't be one of the built-in items' (`santa`, `beret`, …). An exact copy of an accessory already here is turned away.
+- A cat wears up to eight accessories. A cat that comes with its own accessories keeps them as part of the cat; they aren't split into the wardrobe.
+
 ## Which licence · 选哪个协议
 
 - **CC BY 4.0** (the default): anyone may use, share and change your cat, as long as they credit you. Good if you'd like your cat to travel and keep your name on it.
@@ -66,4 +100,4 @@ The scripts, tests and workflow in this repository are MIT; see [LICENSE](LICENS
 
 ## How it is served
 
-Cloudflare Pages builds this repository with `node scripts/build.mjs` and serves `dist/` at `data.meltycat.app`: `index.json` lists every cat, newest first, and each skin is at `cats/<id>.meltycat`.
+Cloudflare Pages builds this repository with `node scripts/build.mjs` and serves `dist/` at `data.meltycat.app`: `index.json` lists every cat and every accessory, newest first; each skin is at `cats/<id>.meltycat` and each accessory at `accessories/<id>.json`.
