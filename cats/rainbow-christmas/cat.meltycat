@@ -1,0 +1,112 @@
+{
+  "format": "meltycat-skin",
+  "formatVersion": 1,
+  "name": "Rainbow Christmas",
+  "body": "shorthair",
+  "palette": {
+    "coat": "#29282B",
+    "outline": "#141316A0",
+    "iris": "#D9D675",
+    "pupil": "#101216",
+    "whisker": "#68646AC0",
+    "crease": "#666269B0",
+    "tail": "#29282B"
+  },
+  "marks": [
+    {
+      "part": "head",
+      "space": "ear",
+      "side": "left",
+      "color": "#665354",
+      "path": "M -22 -35 C -20 -37 -17 -31 -12 -24 C -16 -25 -20 -20 -22 -20 C -22.8 -24 -22.5 -32 -22 -35 Z"
+    },
+    {
+      "part": "head",
+      "space": "ear",
+      "side": "right",
+      "color": "#665354",
+      "path": "M 29 -33 C 33 -34 30 -25 28.5 -20 C 25 -21 22 -25 19 -23 C 22 -29 26 -31 29 -33 Z"
+    }
+  ],
+  "tailBands": [],
+  "author": "Cathy Du",
+  "outfit": [
+    {
+      "item": "rainbow-christmas-elf-hat"
+    },
+    {
+      "item": "rainbow-christmas-bow"
+    },
+    {
+      "item": "rainbow-christmas-star"
+    },
+    {
+      "item": "rainbow-christmas-gift"
+    }
+  ],
+  "accessories": [
+    {
+      "part": "head",
+      "space": "head",
+      "color": "#26764B",
+      "path": "M -19 -30 C -10 -50 7 -61 20 -54 Q 35 -48 40 -35 Q 29 -43 23 -39 L 21 -30 Z",
+      "outfit": 0
+    },
+    {
+      "part": "head",
+      "space": "head",
+      "color": "#B92D3C",
+      "path": "M -20 -32 L -12 -27 L -5 -32 L 3 -27 L 11 -32 L 22 -27 L 22 -23 L -20 -23 Z",
+      "outfit": 0
+    },
+    {
+      "part": "head",
+      "space": "head",
+      "color": "#E9BD54",
+      "path": "M 35 -35 C 35 -42 45 -42 45 -35 C 45 -28 35 -28 35 -35 Z",
+      "outfit": 0
+    },
+    {
+      "part": "head",
+      "space": "head",
+      "color": "#26764B",
+      "path": "M 4 30 L -9.5 23.25 L -9.5 36 Z M 4 30 L 17.5 23.25 L 17.5 36 Z",
+      "outfit": 1
+    },
+    {
+      "part": "head",
+      "space": "head",
+      "color": "#E9BD54",
+      "path": "M 1 27 L 7 27 L 7 33 L 1 33 Z",
+      "outfit": 1
+    },
+    {
+      "part": "head",
+      "space": "head",
+      "color": "#E9BD54",
+      "path": "M 4 27.75 L 5.95 32.3 L 11.15 32.95 L 7.25 36.2 L 8.55 41.4 L 4 38.15 L -0.55 41.4 L 0.75 36.2 L -3.15 32.95 L 2.05 32.3 Z",
+      "outfit": 2
+    },
+    {
+      "part": "body",
+      "space": "body",
+      "color": "#26764B",
+      "path": "M 114 33 L 136 33 L 136 55 L 114 55 Z M 136 33 L 141 29 L 141 50 L 136 55 Z M 114 33 L 119 29 L 141 29 L 136 33 Z",
+      "outfit": 3
+    },
+    {
+      "part": "body",
+      "space": "body",
+      "color": "#E9BD54",
+      "path": "M 123 33 L 127 33 L 127 55 L 123 55 Z M 114 42 L 136 42 L 136 46 L 114 46 Z",
+      "outfit": 3
+    },
+    {
+      "part": "body",
+      "space": "body",
+      "color": "#B92D3C",
+      "path": "M 125 32 C 104 24 118 17 125 29 C 133 17 146 24 125 32 Z",
+      "outfit": 3
+    }
+  ]
+}
