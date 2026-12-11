@@ -1,0 +1,22 @@
+{
+ "name": {
+  "en": "Disco Laser",
+  "zh-CN": "激光中"
+ },
+ "line": {
+  "en": "Lights on. The whole dance floor is his.",
+  "zh-CN": "一开灯，整个舞池都是它的。"
+ },
+ "tags": [
+  {
+   "en": "Disco",
+   "zh-CN": "的士高"
+  },
+  {
+   "en": "Grey",
+   "zh-CN": "灰猫"
+  }
+ ],
+ "licence": "CC-BY-4.0",
+ "date": "2026-12-10"
+}
