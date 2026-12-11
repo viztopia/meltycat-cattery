@@ -4,21 +4,45 @@ Cats and accessories people made for [MeltyCat](https://meltycat.app). They show
 
 人们给 MeltyCat 做的猫和配饰。它们会出现在 [皮肤](https://meltycat.app/zh/skins/) 页面上：谁都可以把猫领回自己的 MeltyCat，也可以把任何一件配饰试戴到任何一只猫身上。
 
+Like it? A ⭐ helps more people find these cats. 喜欢的话点个 Star ⭐，能让更多人看到这些猫。
+
 ## Share your cat · 投稿
 
 Three ways, easiest first. 三种方式，越往前越简单。
 
-1. **The form** (a GitHub account, no Git): on [Skins](https://meltycat.app/skins/), press **Copy text** for your cat, then fill in [this form](https://github.com/viztopia/meltycat-cattery/issues/new?template=submit-cat.yml) and paste it in. A maintainer adds it.
-   **表单**（要有 GitHub 账号，不用会 Git）：在 [皮肤](https://meltycat.app/zh/skins/) 页面点 **复制文本**，打开 [这个表单](https://github.com/viztopia/meltycat-cattery/issues/new?template=submit-cat.yml) 粘贴进去。维护者会帮你放进来。
-2. **Your coding agent** (Claude Code, Codex, …): on Skins, press **Share it with everyone** and copy the prompt for your agent. It has your cat in it; the agent forks this repository, adds the folder below, runs the check and opens a pull request. Or give it this:
-   **你的编程 Agent**（Claude Code、Codex 等）：在皮肤页面点 **投稿给大家看**，复制给 Agent 的提示词（里面已经带着你的猫）。Agent 会 fork 这个仓库、加好下面的文件夹、跑检查、开 PR。也可以直接给它下面这段：
+1. **The form** (a GitHub account, no Git): on [Skins](https://meltycat.app/skins/), press **Share →**. While editing your cat, press **Copy my cat**; with a .meltycat file, press **Choose file…** and then the copy button. Paste it into [this form](https://github.com/viztopia/meltycat-cattery/issues/new?template=submit-cat.yml). A maintainer adds it.
+   **表单**（要有 GitHub 账号，不用会 Git）：在 [皮肤](https://meltycat.app/zh/skins/) 页面点 **投稿 →**。正在编辑你的猫，就点 **复制我的猫**；手里是 .meltycat 文件，就点 **选择文件…**，再点复制。然后粘贴到 [这个表单](https://github.com/viztopia/meltycat-cattery/issues/new?template=submit-cat.yml)。维护者会帮你放进来。
+2. **Your AI agent** (Claude Code, Codex, WorkBuddy, …, one that can use your computer and Git): in the same **Share →** dialog, copy the prompt for your agent. It opens the pull request for you and sends you its link. Or give it this, with your .meltycat file:
+   **你的 AI**（WorkBuddy、豆包电脑版的「工作任务」、Claude Code、Codex 这类能操作电脑的 AI）：在同一个 **投稿 →** 窗口里复制给 AI 的提示词，它会帮你开好 PR，把链接发给你。也可以把 .meltycat 文件和下面这段一起给它：
 
    ```
-   Please add my MeltyCat cat to the gallery at https://github.com/viztopia/meltycat-cattery by pull request.
-   Follow the repository's README: fork it, add cats/<name>/cat.meltycat (my cat, which I'll give you) and
-   cats/<name>/meta.json, run `node --test tests/build.test.mjs && node scripts/build.mjs`, fix anything it
-   reports, and open the pull request. Ask me for the name, a one-line description, tags and the licence
-   (default CC-BY-4.0) if I haven't said them.
+   Please submit the MeltyCat cat in the file I give you to the gallery of the open-source repository
+   meltycat-cattery (https://github.com/viztopia/meltycat-cattery).
+
+   Before you start, ask me for the file if I haven't given it, for its name, a one-line description and a
+   few tags if I haven't said them. Also ask whether I'd like to star the repository ⭐ It makes the
+   maker's day and helps more people find these cats.
+
+   Then follow the repository's README and do every step:
+   1. Fork and clone the repository (if it is already on this computer, update it to the latest main).
+   2. Add cats/<folder>/cat.meltycat with my file, and a meta.json beside it with the name, the line and
+      the tags. The licence is CC-BY-4.0 unless I say otherwise; the date is today. The folder name uses
+      only lowercase letters, digits and hyphens.
+   3. Run `node --test tests/build.test.mjs && node scripts/build.mjs` and fix what it reports until there
+      are no errors.
+   4. Commit, open a pull request to viztopia/meltycat-cattery, and send me its link.
+   ```
+
+   ```
+   请帮我把我给你的文件里的 MeltyCat 猫投稿到开源项目 meltycat-cattery（https://github.com/viztopia/meltycat-cattery）的猫列表。
+
+   开始之前，先问我：如果我还没给你文件，先要文件；还没说的名字、一句话介绍和几个标签。也顺便问问我要不要给这个仓库点个 Star ⭐ 作者会很开心，也能让更多人看到这些猫。
+
+   然后按仓库 README 完成以下全部步骤：
+   1. Fork 并 clone 这个仓库（电脑上已经有的话，先同步到最新的 main）。
+   2. 新建 cats/<文件夹>/cat.meltycat，内容是我给你的文件；旁边加一个 meta.json，写名字、介绍和标签。协议默认 CC-BY-4.0，除非我另外说明；日期写今天。文件夹名只用小写字母、数字和连字符。
+   3. 运行 `node --test tests/build.test.mjs && node scripts/build.mjs`，修好它报的问题，直到 0 报错。
+   4. 提交，向 viztopia/meltycat-cattery 发起 Pull Request，把 PR 链接发给我。
    ```
 3. **A pull request by hand**, adding one folder under `cats/`:
    **自己开 PR**，在 `cats/` 下加一个文件夹：
@@ -57,10 +81,10 @@ To check locally: `node --test tests/build.test.mjs && node scripts/build.mjs` (
 Make one on [Skins](https://meltycat.app/skins/): **Draw with AI → An accessory** gives you a guide for your AI, and its reply goes straight on your cat. Then share it the same three ways as a cat.
 在 [皮肤](https://meltycat.app/zh/skins/) 页面上做一件：**请 AI 帮你画 → 一件配饰** 会给你一份给 AI 的指南，AI 的回答直接穿到你的猫身上。然后用和猫一样的三种方式投稿。
 
-1. **The form:** on Skins, while editing a cat that wears it, **Share → Your accessory → Copy it** (or open your .json file and copy its text), then fill in [this form](https://github.com/viztopia/meltycat-cattery/issues/new?template=submit-accessory.yml).
-   **表单**：在皮肤页面编辑一只戴着它的猫，点 **投稿 → 你的配饰 → 复制这件**（或者复制 .json 文件里的文字），再填 [这个表单](https://github.com/viztopia/meltycat-cattery/issues/new?template=submit-accessory.yml)。
-2. **Your coding agent:** the same dialog has a prompt with your accessory in it.
-   **你的编程 Agent**：同一个窗口里有带着你配饰的提示词。
+1. **The form:** on Skins, press **Share → Your accessory**. While editing a cat that wears it, choose it and press **Copy it**; with a .json file, press **Choose file…** and then the copy button. Paste it into [this form](https://github.com/viztopia/meltycat-cattery/issues/new?template=submit-accessory.yml).
+   **表单**：在皮肤页面点 **投稿 → 你的配饰**。正在编辑一只戴着它的猫，就选好那件、点 **复制这件**；手里是 .json 文件，就点 **选择文件…**，再点复制。然后粘贴到 [这个表单](https://github.com/viztopia/meltycat-cattery/issues/new?template=submit-accessory.yml)。
+2. **Your AI agent:** the same dialog has a prompt for your agent, with your accessory in it when you're editing.
+   **你的 AI**：同一个窗口里有给 AI 的提示词，编辑时里面已经带着你的配饰。
 3. **A pull request by hand**, adding one folder under `accessories/`:
    **自己开 PR**，在 `accessories/` 下加一个文件夹：
 

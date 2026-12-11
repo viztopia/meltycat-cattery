@@ -6,8 +6,8 @@ body:
   - type: markdown
     attributes:
       value: |
-        On [meltycat.app/skins](https://meltycat.app/skins/), press **Copy text** for your cat, then paste it below. A maintainer checks it and adds it to the gallery.
-        在 [meltycat.app/zh/skins](https://meltycat.app/zh/skins/) 上点 **复制文本**，把猫贴到下面。维护者检查后会把它放进猫列表。
+        On [meltycat.app/skins](https://meltycat.app/skins/), press **Share →**. While editing your cat, press **Copy my cat**; with a .meltycat file, press **Choose file…** and then the copy button. Paste it below. A maintainer checks it and adds it to the gallery.
+        在 [meltycat.app/zh/skins](https://meltycat.app/zh/skins/) 上点 **投稿 →**。正在编辑你的猫，就点 **复制我的猫**；手里是 .meltycat 文件，就点 **选择文件…**，再点复制。把复制的内容贴到下面，维护者检查后会把它放进猫列表。
   - type: input
     id: name
     attributes:
@@ -45,7 +45,7 @@ body:
     id: skin
     attributes:
       label: The cat · 猫
-      description: Paste the text from Copy text, or the contents of your .meltycat file. 粘贴「复制文本」得到的内容，或者 .meltycat 文件里的内容。
+      description: "Paste what you copied on Skins: the cat itself, not the prompt for your AI. 粘贴在皮肤页面复制的猫，不是给 AI 的提示词。"
       render: json
     validations:
       required: true

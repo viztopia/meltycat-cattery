@@ -6,8 +6,8 @@ body:
   - type: markdown
     attributes:
       value: |
-        On [meltycat.app/skins](https://meltycat.app/skins/), while editing a cat that wears it, open **Share → Your accessory** and press **Copy it**; or paste the text of your accessory's .json file. A maintainer checks it and adds it.
-        在 [meltycat.app/zh/skins](https://meltycat.app/zh/skins/) 编辑一只戴着它的猫，点 **投稿 → 你的配饰 → 复制这件**，贴到下面；也可以直接贴配饰 .json 文件里的文字。维护者检查后会把它放进来。
+        On [meltycat.app/skins](https://meltycat.app/skins/), press **Share → Your accessory**. While editing a cat that wears it, choose it and press **Copy it**; with a .json file, press **Choose file…** and then the copy button. Paste it below. A maintainer checks it and adds it.
+        在 [meltycat.app/zh/skins](https://meltycat.app/zh/skins/) 上点 **投稿 → 你的配饰**。正在编辑一只戴着它的猫，就选好那件、点 **复制这件**；手里是 .json 文件，就点 **选择文件…**，再点复制。把复制的内容贴到下面，维护者检查后会把它放进来。
   - type: input
     id: name
     attributes:
@@ -52,7 +52,7 @@ body:
     id: item
     attributes:
       label: The accessory · 配饰
-      description: Paste the text from Copy my accessory. 粘贴「复制我的配饰」得到的内容。
+      description: "Paste what you copied on Skins: the accessory itself, not the prompt for your AI. 粘贴在皮肤页面复制的配饰，不是给 AI 的提示词。"
       render: json
     validations:
       required: true
