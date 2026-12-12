@@ -42,6 +42,18 @@ test('a skin cat.js rejects is reported with its folder', () => {
   assert.match(errors[0], /^cats\/broken\/cat\.meltycat: /);
 });
 
+test('huntTail is "sharp" or "gentle"', () => {
+  assert.deepEqual(errorsOf({a: {'cat.meltycat': skin({huntTail: 'gentle'}), 'meta.json': meta()}}), []);
+  assert.deepEqual(errorsOf({a: {'cat.meltycat': skin({huntTail: 'sharp'}), 'meta.json': meta()}}), []);
+  assert.match(errorsOf({a: {'cat.meltycat': skin({huntTail: 'wiggly'}), 'meta.json': meta()}})[0], /^cats\/a\/cat\.meltycat: huntTail/);
+  assert.match(errorsOf({a: {'cat.meltycat': skin({huntTail: 3}), 'meta.json': meta()}})[0], /huntTail/);
+});
+
+test('folded ears are for shorthair cats only', () => {
+  assert.deepEqual(errorsOf({a: {'cat.meltycat': skin({ears: 'folded'}), 'meta.json': meta()}}), []);
+  assert.match(errorsOf({a: {'cat.meltycat': skin({body: 'longhair', ears: 'folded'}), 'meta.json': meta()}})[0], /^cats\/a\/cat\.meltycat: ears/);
+});
+
 test('folder names are lowercase words joined by hyphens', () => {
   assert.match(errorsOf({'Bad_Name': {'cat.meltycat': skin(), 'meta.json': meta()}})[0], /folder name/);
 });

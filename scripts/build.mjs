@@ -124,6 +124,9 @@ export function collect(root, parseSkin, wardrobe) {
     let spec;
     try { spec = parseSkin(text); } catch (e) { errors.push(`${at}/cat.meltycat: ${e.message}`); continue; }
     const raw = JSON.parse(text);
+    // The apps read these leniently so older and newer files still load; the gallery takes only what they draw.
+    if (raw.huntTail !== undefined && raw.huntTail !== 'sharp' && raw.huntTail !== 'gentle') { errors.push(`${at}/cat.meltycat: huntTail: "sharp" or "gentle"`); continue; }
+    if (raw.ears === 'folded' && raw.body !== 'shorthair') { errors.push(`${at}/cat.meltycat: ears: "folded" is for shorthair cats only`); continue; }
     const hash = crypto.createHash('sha256').update(JSON.stringify(raw)).digest('hex');
     if (seen.has(hash)) { errors.push(`${at}/cat.meltycat: same as ${seen.get(hash)}`); continue; }
     seen.set(hash, at);

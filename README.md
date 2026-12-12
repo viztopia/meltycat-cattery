@@ -70,6 +70,7 @@ cats/your-cat-name/
 - Each text (`name`, `line`, a tag) is a plain string, or `en`, `zh-CN`, or both.
 - **licence:** `CC-BY-4.0`, `CC0-1.0` or `CC-BY-NC-4.0`; see below.
 - **date:** the day you submit it.
+- **In the skin:** `huntTail`, if set, is `"sharp"` or `"gentle"`; `"ears": "folded"` is for shorthair cats only.
 - **One cat per folder.** An exact copy of a cat already here is turned away. Small changes to someone else's cat are fine if its licence allows it; credit them in your `line`.
 
 A check runs on every pull request with the same code meltycat.app uses to draw cats. If it passes, a maintainer looks at the cat and merges it.
