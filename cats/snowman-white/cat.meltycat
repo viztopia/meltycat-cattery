@@ -1,0 +1,45 @@
+{
+ "format": "meltycat-skin",
+ "formatVersion": 1,
+ "name": "Little Snowman",
+ "author": "MeltyCat",
+ "body": "shorthair",
+ "ears": "folded",
+ "huntTail": "gentle",
+ "palette": {
+  "coat": "#FBF8F3",
+  "outline": "#9C928AB4",
+  "iris": "#86BCE3",
+  "pupil": "#2A2E3A",
+  "eyelid": "#7D8C9C",
+  "whisker": "#BBB1AAD8",
+  "crease": "#B5A8A0CC",
+  "mouth": "#5C2B35",
+  "tail": "#ECFBFF"
+ },
+ "marks": [
+  {
+   "part": "body",
+   "space": "body",
+   "color": "#FBF8F3",
+   "fadeTo": "#ECFBFF",
+   "path": "M 123 83 H 174 V 135 H 123 Z"
+  }
+ ],
+ "outfit": [
+  {
+   "item": "top-hat",
+   "dx": -4,
+   "dy": 1
+  },
+  {
+   "item": "carrot-nose"
+  },
+  {
+   "item": "coal-eyes"
+  },
+  {
+   "item": "snowman-scarf"
+  }
+ ]
+}

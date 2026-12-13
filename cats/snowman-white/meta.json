@@ -1,0 +1,26 @@
+{
+ "name": {
+  "en": "Little Snowman",
+  "zh-CN": "雪人小白"
+ },
+ "line": {
+  "en": "A white cat in a top hat and a carrot nose: a snowman.",
+  "zh-CN": "白猫戴上礼帽和萝卜鼻子，就是雪人。"
+ },
+ "tags": [
+  {
+   "en": "White",
+   "zh-CN": "白猫"
+  },
+  {
+   "en": "Snowman",
+   "zh-CN": "雪人"
+  },
+  {
+   "en": "Scottish Fold",
+   "zh-CN": "折耳猫"
+  }
+ ],
+ "licence": "CC-BY-4.0",
+ "date": "2026-12-13"
+}
