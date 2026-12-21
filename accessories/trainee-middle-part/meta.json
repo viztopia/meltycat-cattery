@@ -1,0 +1,27 @@
+{
+  "name": {
+    "en": "Trainee Middle Part",
+    "zh-CN": "练习生中分"
+  },
+  "author": "Nepho",
+  "line": {
+    "en": "Leave the ball. Mind the part.",
+    "zh-CN": "球可以不带，中分不能乱。"
+  },
+  "tags": [
+    {
+      "en": "Wig",
+      "zh-CN": "假发"
+    },
+    {
+      "en": "Middle Part",
+      "zh-CN": "中分"
+    },
+    {
+      "en": "Trainee",
+      "zh-CN": "练习生"
+    }
+  ],
+  "licence": "CC-BY-4.0",
+  "date": "2026-12-21"
+}
