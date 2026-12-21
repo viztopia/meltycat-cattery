@@ -1,0 +1,26 @@
+{
+  "name": {
+    "en": "Halfcourt",
+    "zh-CN": "球场练习生"
+  },
+  "line": {
+    "en": "Sing. Dance. Purr. Basketball.",
+    "zh-CN": "唱、跳、呼噜、篮球。"
+  },
+  "tags": [
+    {
+      "en": "Basketball",
+      "zh-CN": "篮球"
+    },
+    {
+      "en": "Suspenders",
+      "zh-CN": "背带裤"
+    },
+    {
+      "en": "Sleepy",
+      "zh-CN": "爱睡觉"
+    }
+  ],
+  "licence": "CC-BY-4.0",
+  "date": "2026-12-21"
+}
