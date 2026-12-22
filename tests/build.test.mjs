@@ -155,6 +155,21 @@ test('an item the wardrobe rejects is reported with its folder', () => {
   assert.match(shopErrors({a: {'item.json': '{', 'meta.json': itemMeta()}})[0], /item\.json/);
 });
 
+test('an accessory may carry colourways, each giving every one of its colours', () => {
+  const two = {roles: {main: '#B92835', inner: '#501923'}, shapes: [{c: 'main', d: 'M 0 0 L 9 0 L 4 -9 Z'}, {c: 'inner', d: 'M 2 -1 L 7 -1 L 4 -6 Z'}]};
+  const ways = [{name: {en: 'Peach', 'zh-CN': '蜜桃'}, colors: {main: '#E982AC', inner: '#A65392'}}, {name: 'Night', colors: {main: '#633BA0', inner: '#D0C3E9'}}];
+  assert.deepEqual(shopErrors({a: {'item.json': item({...two, colorways: ways}), 'meta.json': itemMeta()}}), []);
+  const bad = colorways => shopErrors({a: {'item.json': item({...two, colorways}), 'meta.json': itemMeta()}})[0];
+  assert.match(bad([]), /colorways/);
+  assert.match(bad(Array(7).fill(ways[0])), /colorways/);
+  assert.match(bad([{name: 'Half', colors: {main: '#E982AC'}}]), /colorways\[0\]/);
+  assert.match(bad([{name: 'Extra', colors: {main: '#E982AC', inner: '#A65392', edge: '#000000'}}]), /colorways\[0\]/);
+  assert.match(bad([{name: 'Bad', colors: {main: 'pink', inner: '#A65392'}}]), /colorways\[0\]/);
+  assert.match(bad([{colors: {main: '#E982AC', inner: '#A65392'}}]), /colorways\[0\]/);
+  assert.match(bad([{name: 'A name far too long for one colourway', colors: {main: '#E982AC', inner: '#A65392'}}]), /colorways\[0\]/);
+  assert.match(bad([{name: 'Same', colors: {main: '#B92835', inner: '#501923'}}]), /colorways\[0\]/);
+});
+
 test('an accessory may not take a built-in name', () => {
   assert.match(shopErrors({santa: {'item.json': item(), 'meta.json': itemMeta()}})[0], /built-in/);
 });

@@ -109,6 +109,8 @@ accessories/witch-hat/
 - `meta.json` is as for a cat, plus **author** (up to 40 characters), since an accessory carries no author of its own. **name** may also come from `item.json`.
 - `item.json` is checked with the Skins page's own accessory code (`items.js`): a `slot` (head, face, neck, back or tail), 1 to 3 colour `roles`, 1 to 40 `shapes`. The format is in [the accessory guide](https://meltycat.app/skins/accessory-guide.md).
 - The folder name can't be one of the built-in items' (`santa`, `beret`, …). An exact copy of an accessory already here is turned away.
+- **colorways** (optional): 1 to 6 more palettes in `item.json`, each with a `name` (up to 20 characters) and `colors` giving every one of the accessory's roles. Skins shows them as buttons beside the original colours.
+  **colorways**（可选）：在 `item.json` 里再配 1 到 6 套颜色，每套写 `name`（最多 20 个字符）和 `colors`，`colors` 要把这件配饰的每个颜色都写全。皮肤页面会把它们和原色排在一起，点一下就换。
 - **from:** an accessory changed from another one says so in `item.json`, as `"from": "<id>"`: a built-in item or an accessory here. Skins fills it in when you copy or download an accessory you changed from one there, and keeps it when you pass a file on. It is how the original maker is credited, and a changed accessory keeps the original's licence or a stricter one (CC0 → CC BY → CC BY-NC). Leave it out for something new.
   **from**：从别的配饰改出来的，要在 `item.json` 里写 `"from": "<id>"`，指向内置单品或这里已有的配饰。在皮肤页面复制或下载时会自动填上，文件传给别人也会一直带着。原作者靠它署名；改编版的协议要和原作一样或者更严（CC0 → CC BY → CC BY-NC）。全新的就不写。
 - Changes travel with the accessory: colours, size, place and tilt as tuned on Skins. A recolour can be a fine new accessory, but it has to be more than a copy; that's for the maintainer to judge.
