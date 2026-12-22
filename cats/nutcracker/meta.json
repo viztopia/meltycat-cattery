@@ -1,0 +1,22 @@
+{
+ "name": {
+  "en": "Nutcracker",
+  "zh-CN": "胡桃夹子"
+ },
+ "line": {
+  "en": "Can't crack nuts. Can knock them off the table.",
+  "zh-CN": "核桃不会夹，但会从桌上推下去。"
+ },
+ "tags": [
+  {
+   "en": "Nutcracker",
+   "zh-CN": "胡桃夹子"
+  },
+  {
+   "en": "Christmas",
+   "zh-CN": "圣诞"
+  }
+ ],
+ "licence": "CC-BY-4.0",
+ "date": "2026-12-22"
+}
