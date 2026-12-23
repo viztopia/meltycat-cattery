@@ -9,6 +9,19 @@
   "lens": "#30313D",
   "glint": "#8585B8"
  },
+ "colorways": [
+  {
+   "name": {
+    "en": "Pink",
+    "zh-CN": "粉"
+   },
+   "colors": {
+    "frame": "#F3EDE4",
+    "lens": "#C94F80",
+    "glint": "#FFC2DA"
+   }
+  }
+ ],
  "anchor": [
   0,
   -1
