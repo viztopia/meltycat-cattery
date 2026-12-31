@@ -1,0 +1,26 @@
+{
+ "name": {
+  "en": "Reapurr",
+  "zh-CN": "死神来喵"
+ },
+ "line": {
+  "en": "Death covered Santa's shift. Got paid in cat.",
+  "zh-CN": "圣诞夜死神替班，工资是一只猫。"
+ },
+ "tags": [
+  {
+   "en": "Grim Reaper",
+   "zh-CN": "死神"
+  },
+  {
+   "en": "Christmas",
+   "zh-CN": "圣诞"
+  },
+  {
+   "en": "kokibabo",
+   "zh-CN": "杰克大魔王"
+  }
+ ],
+ "licence": "CC-BY-NC-4.0",
+ "date": "2026-12-30"
+}
