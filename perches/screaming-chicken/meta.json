@@ -1,0 +1,22 @@
+{
+ "name": {
+  "en": "Screaming Chicken",
+  "zh-CN": "尖叫鸡"
+ },
+ "line": {
+  "en": "I lay down. It hasn't stopped since.",
+  "zh-CN": "我一趴上去它就叫，叫到现在"
+ },
+ "tags": [
+  {
+   "en": "Toy",
+   "zh-CN": "玩具"
+  },
+  {
+   "en": "Meme",
+   "zh-CN": "梗"
+  }
+ ],
+ "licence": "CC-BY-4.0",
+ "date": "2027-01-01"
+}
